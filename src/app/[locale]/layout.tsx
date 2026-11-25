@@ -6,17 +6,18 @@ import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
 import Header from "@/components/layout/header/Header";
 import Footer from "@/components/layout/footer/Footer";
+import { setRequestLocale } from "next-intl/server";
 import "@/scss/globals.scss";
 
 const raleway = Raleway({
 	variable: "--font-raleway",
-	subsets: ["latin"],
+	subsets: ["latin", "latin-ext"],
 });
 
 const courgette = Courgette({
 	variable: "--font-courgette",
 	weight: ["400"],
-	subsets: ["latin"],
+	subsets: ["latin", "latin-ext"],
 });
 
 export const metadata: Metadata = {
@@ -28,6 +29,12 @@ export const metadata: Metadata = {
 	},
 };
 
+export function generateStaticParams() {
+	return routing.locales.map((locale) => ({ locale }));
+}
+
+export const dynamicParams = false;
+
 export default async function LocaleLayout({
 	children,
 	params,
@@ -36,9 +43,10 @@ export default async function LocaleLayout({
 	params: Promise<{ locale: string }>;
 }>) {
 	const { locale } = await params;
-	if (!hasLocale(routing.locales, locale)) {
-		return notFound();
-	}
+	if (!hasLocale(routing.locales, locale)) notFound();
+
+	setRequestLocale(locale);
+
 	return (
 		<html lang={locale} className={`${raleway.variable} ${courgette.variable}`}>
 			<body>
