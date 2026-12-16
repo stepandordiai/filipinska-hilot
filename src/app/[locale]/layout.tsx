@@ -8,6 +8,7 @@ import Header from "@/components/layout/header/Header";
 import Footer from "@/components/layout/footer/Footer";
 import { setRequestLocale } from "next-intl/server";
 import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import "@/scss/globals.scss";
 
 const raleway = Raleway({
@@ -57,6 +58,7 @@ export default async function LocaleLayout({
 					<Footer />
 				</NextIntlClientProvider>
 				<Analytics />
+				<SpeedInsights />
 			</body>
 		</html>
 	);
