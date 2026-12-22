@@ -19,6 +19,7 @@ export async function generateMetadata({
 	);
 
 	return {
+		title: t("title"),
 		description: t("description"),
 		alternates: {
 			canonical: `/${locale}`,
@@ -29,10 +30,20 @@ export async function generateMetadata({
 		},
 		// TODO: learn this
 		openGraph: {
+			title: t("title"),
 			description: t("description"),
+			siteName: "Filipínská Hilot Wellness Masáž",
+			locale: locale === "cs" ? "cs_CZ" : "en_US",
 			url: `/${locale}`,
 			type: "website",
-			images: "/filipinska-masaz-og.png",
+			images: [
+				{
+					url: "/filipinska-masaz-og.png",
+					width: 1200,
+					height: 630,
+					alt: t("title"),
+				},
+			],
 		},
 	};
 }

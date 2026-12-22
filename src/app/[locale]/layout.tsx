@@ -24,10 +24,9 @@ const courgette = Courgette({
 
 export const metadata: Metadata = {
 	metadataBase: new URL(BASE_URL),
-	// TODO: learn this
 	title: {
-		template: "%s | Hilot Wellness Masáž",
-		default: "Filipínská masáž Kladno | Hilot Wellness Masáž",
+		template: "%s | Hilot Wellness",
+		default: "Masáže Kladno | Filipínská Hilot Wellness Masáž",
 	},
 };
 
